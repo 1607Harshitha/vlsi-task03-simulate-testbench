@@ -1,0 +1,9 @@
+# build artifacts
+logs/sim.vvp
+*.vvp
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+__pycache__/

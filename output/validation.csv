@@ -1,0 +1,12 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal case T08 (reset=0,enable=1,a=1,b=1)",observed 1 (expected 1),observed 1,PASS,output/observed_vs_expected.csv row T08; logs/sim_rtl.log
+T02,All 16 practice rows: testbench result AND independent compare vs original CSV,"16/16 match, TB fail=0","16/16 match, TB total=23 pass=23 fail=0",PASS,logs/compare.log; logs/sim_rtl.log
+T03,Missing input: empty input_b (synthetic S01) in loader,"Row rejected, not defaulted",Rejected,PASS,logs/gen.log; input/synthetic-negative.csv
+T03b,Missing input in testbench: input_b=X with enable=1,observed x (not a guessed 0/1),observed x,PASS,output/observed_vs_expected.csv row SYN_MISSING_B_ENABLE1
+T04,Constraint violation: input_a=2 (synthetic S02),Row rejected,Rejected,PASS,logs/gen.log
+T04b,Constraint violation: reset asserted mid-cycle (synchronous-reset constraint),"y holds 1 until edge, then 0","before edge 1, after edge 0",PASS,output/observed_vs_expected.csv; logs/wave.vcd
+T05,Comparator self-test: one expected value deliberately wrong (T08 expected flipped to 0),"Exactly 1 FAIL, on T08","fail=1, T08 line: FAIL",PASS,logs/selftest.log
+T06,"Mutation test: broken designs (AND->OR, async reset, weak reset)",Testbench FAILs for every mutant,"m1_and_to_or:8 fails, m2_async_reset:1 fails, m3_reset_not_dominant:2 fails",PASS,logs/mutation.log; logs/mut/
+T07,Same testbench on Yosys gate-level netlist,Same result as RTL (all pass),total=23 pass=23 fail=0,PASS,logs/sim_gate.log; synth/ctrl_and_netlist.v
+T08,Input coverage of practice data,16 of 16 combinations,16 of 16,PASS,logs/compare.log
+T09,Lint: iverilog -Wall (RTL + testbench),0 warnings,0 warnings,PASS,logs/lint.log

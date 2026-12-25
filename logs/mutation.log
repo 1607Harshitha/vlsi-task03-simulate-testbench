@@ -1,0 +1,3 @@
+MUTANT m1_and_to_or fails=8
+MUTANT m2_async_reset fails=1
+MUTANT m3_reset_not_dominant fails=2

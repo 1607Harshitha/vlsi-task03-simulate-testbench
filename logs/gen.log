@@ -1,0 +1,6 @@
+practice-data.csv: 16 valid rows, 0 rejected
+wrote spec/cases.txt and spec/cases_corrupt.txt (T08 expected deliberately flipped)
+  REJECTED line 2 S01_SYNTHETIC_MISSING: invalid fields ['input_b']
+  REJECTED line 3 S02_SYNTHETIC_NONBINARY: invalid fields ['input_a']
+synthetic-negative.csv: 2 rejected
+gen.py exit: 0
